@@ -11,6 +11,7 @@ import IMG_7866Image from './assets/IMG_7866.jpg'
 import IMG_8150Image from './assets/IMG_8150.jpg'
 import PicsArtImage from './assets/PicsArt_08-06-03.23.19.jpg'
 import RSCN0391Image from './assets/RSCN0391.jpg'
+import DSCN0145Image from './assets/DSCN0145.jpg'
 
 export const profile = {
   name: 'Fragments of Time',
@@ -88,6 +89,7 @@ const photoEntries: PhotoEntry[] = [
   { originalFilename: 'IMG_7866', title: 'The Wet Sand', category: light, frame: reference(IMG_7866Image, 'Sunset reflected on wet sand beside a diagonal shoreline', 3862, 5150) },
   { originalFilename: 'IMG_8150', title: 'A Little While', category: people, frame: reference(IMG_8150Image, 'A person sits beside blue water beneath a narrow orange sky', 3423, 2567), description: 'Nothing needed to happen.' },
   { originalFilename: 'fxn 2026-07-07 081943C07F09427DB1', title: 'White Flowers', category: noticed, frame: reference(fxnImage, 'White flowers and green leaves against a clear blue sky', 3023, 4032) },
+  { originalFilename: 'DSCN0145.JPG', title: 'The Memory of Waves', category: noticed, frame: reference(DSCN0145Image, 'The rocks looked like waves', 5152, 3864) },
 ]
 
 export type ArchivePhoto = Work & Pick<PhotoEntry, 'originalFilename' | 'emphasis'> & { isPreview: boolean }
