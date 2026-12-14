@@ -1,8 +1,27 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/photography",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/moving-images",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/film-projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/film-projects/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
       "destination": "/index.html"
     }
   ]
