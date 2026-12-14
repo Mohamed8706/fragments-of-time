@@ -29,15 +29,15 @@ export type Frame = {
 }
 
 function reference(file: string, alt: string, width: number, height: number): Frame {
-  return { src: `/media/${file}.jpg`, alt, width, height }
+  return { src: `/media/${file}`, alt, width, height }
 }
 
 
-export const hero = reference('DSCN0388', 'Clouds above a fading sunset on a rocky coast', 2200, 1467)
-export const aboutFrame = reference('FB_IMG_1758310351354', 'Personal portrait', 1400, 933)
-const seaside = reference('IMG_7866', 'The sun glistening over the water', 1600, 1067)
-const city = reference('cairo-night', 'Traffic and reflections between tall city buildings at dusk', 1800, 2251)
-const fisherman = reference('fisherman', 'A fisherman casting his net into the water', 1400, 933)
+export const hero = reference('DSCN0388.jpg', 'Clouds above a fading sunset on a rocky coast', 2200, 1467)
+export const aboutFrame = reference('FB_IMG_1758310351354.jpg', 'Personal portrait', 1400, 933)
+const seaside = reference('IMG_7866.JPG', 'The sun glistening over the water', 1600, 1067)
+const city = reference('cairo-night.jpg', 'Traffic and reflections between tall city buildings at dusk', 1800, 2251)
+const fisherman = reference('fisherman.jpg', 'A fisherman casting his net into the water', 1400, 933)
 
 export type Work = {
   id: string
