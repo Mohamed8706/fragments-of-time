@@ -1,4 +1,6 @@
 
+import fishermanImage from './assets/fisherman.jpg'
+
 export const profile = {
   name: 'Fragments of Time',
   email: 'mohamedkabash102@gmail.com', // 
@@ -37,7 +39,12 @@ export const hero = reference('DSCN0388.jpg', 'Clouds above a fading sunset on a
 export const aboutFrame = reference('FB_IMG_1758310351354.jpg', 'Personal portrait', 1400, 933)
 const seaside = reference('IMG_7866.JPG', 'The sun glistening over the water', 1600, 1067)
 const city = reference('cairo-night.jpg', 'Traffic and reflections between tall city buildings at dusk', 1800, 2251)
-const fisherman = reference('fisherman.jpg', 'A fisherman casting his net into the water', 1400, 933)
+const fisherman: Frame = {
+  src: fishermanImage,
+  alt: 'A fisherman casting his net into the water',
+  width: 1400,
+  height: 933,
+}
 
 export type Work = {
   id: string
