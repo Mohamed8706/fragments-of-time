@@ -1,5 +1,16 @@
-
+import cairoNightImage from './assets/cairo-night.jpg'
+import DSCN0319Image from './assets/DSCN0319.jpg'
+import DSCN0339Image from './assets/DSCN0339.jpg'
+import DSCN0388Image from './assets/DSCN0388.jpg'
+import FB_IMG_1758310351354Image from './assets/FB_IMG_1758310351354.jpg'
+import FB_IMG_1764603640256Image from './assets/FB_IMG_1764603640256.jpg'
+import FB_IMG_1764603643293Image from './assets/FB_IMG_1764603643293.jpg'
 import fishermanImage from './assets/fisherman.jpg'
+import fxnImage from './assets/fxn 2026-07-07 081943C07F09427DB1.jpg'
+import IMG_7866Image from './assets/IMG_7866.jpg'
+import IMG_8150Image from './assets/IMG_8150.jpg'
+import PicsArtImage from './assets/PicsArt_08-06-03.23.19.jpg'
+import RSCN0391Image from './assets/RSCN0391.jpg'
 
 export const profile = {
   name: 'Fragments of Time',
@@ -30,21 +41,17 @@ export type Frame = {
   height: number
 }
 
-function reference(file: string, alt: string, width: number, height: number): Frame {
-  return { src: `/media/${file}`, alt, width, height }
+type ImportedImage = string | { src: string }
+
+function reference(image: ImportedImage, alt: string, width: number, height: number): Frame {
+  return { src: typeof image === 'string' ? image : image.src, alt, width, height }
 }
 
-
-export const hero = reference('DSCN0388.jpg', 'Clouds above a fading sunset on a rocky coast', 2200, 1467)
-export const aboutFrame = reference('FB_IMG_1758310351354.jpg', 'Personal portrait', 1400, 933)
-const seaside = reference('IMG_7866.JPG', 'The sun glistening over the water', 1600, 1067)
-const city = reference('cairo-night.jpg', 'Traffic and reflections between tall city buildings at dusk', 1800, 2251)
-const fisherman: Frame = {
-  src: fishermanImage,
-  alt: 'A fisherman casting his net into the water',
-  width: 1400,
-  height: 933,
-}
+export const hero = reference(DSCN0388Image, 'Clouds above a fading sunset on a rocky coast', 3864, 5152)
+export const aboutFrame = reference(FB_IMG_1758310351354Image, 'Personal portrait', 1418, 1408)
+const seaside = reference(IMG_7866Image, 'The sun glistening over the water', 3862, 5150)
+const city = reference(cairoNightImage, 'Traffic and reflections between tall city buildings at dusk', 612, 408)
+const fisherman = reference(fishermanImage, 'A lone fisherman on a rocky ledge overlooking the sea', 1354, 762)
 
 export type Work = {
   id: string
@@ -62,43 +69,34 @@ const [people, light, noticed] = photoGroups
 
 type PhotoEntry = {
   originalFilename: string
-  contactSheetFilename: string
   title: string
   category: typeof photoGroups[number]
-  alt: string
-  previewSize: [width: number, height: number]
+  frame: Frame
   description?: string
   emphasis?: boolean
-  original?: Frame
 }
 
 
 const photoEntries: PhotoEntry[] = [
-  { originalFilename: 'DSCN0319', contactSheetFilename: 'DSCN0319.JPG', title: 'At the Edge', category: people, alt: 'A small figure stands on a rocky ledge overlooking the sea', previewSize: [244, 158], emphasis: true, description: "I don't know how long I stood there." },
-  { originalFilename: 'RSCN0391', contactSheetFilename: 'RSCN0391.jpg', title: 'The Bright Side Of The Moon', category: noticed, alt: 'The lit side of the moon against a black sky', previewSize: [244, 184] },
-  { originalFilename: 'FB_IMG_1764603643293', contactSheetFilename: 'FB_IMG_1764603643293.jpg', title: 'Broken Crowns', category: noticed, alt: 'Bare branches and their shadows cross an illuminated stone wall', previewSize: [244, 244] },
-  { originalFilename: 'DSCN0339', contactSheetFilename: 'DSCN0339.jpg', title: 'The Last Red', category: people, alt: 'A standing silhouette and a small red sun above the horizon', previewSize: [244, 183] },
-  { originalFilename: 'PicsArt_08-06-03.23.19', contactSheetFilename: 'PicsArt_08-06-03.23.19.jpg', title: 'Through the Rock', category: light, alt: 'A coastal rock opening frames the sea and a small sun', previewSize: [244, 184], emphasis: true, description: 'There was a little light left.' },
-  { originalFilename: 'FB_IMG_1764603640256', contactSheetFilename: 'FB_IMG_1764603640256.jpg', title: 'A Boat', category: noticed, alt: 'A small boat on still water under a pastel sky', previewSize: [244, 244] },
-  { originalFilename: 'DSCN0388', contactSheetFilename: 'DSCN0388.jpg', title: 'For a Moment', category: light, alt: 'Bright sunlight breaks through dark clouds above the sea', previewSize: [183, 244] },
-  { originalFilename: 'IMG_7866', contactSheetFilename: 'IMG_7866.JPG', title: 'The Wet Sand', category: light, alt: 'Sunset reflected on wet sand beside a diagonal shoreline', previewSize: [183, 224] },
-  { originalFilename: 'IMG_8150', contactSheetFilename: 'IMG_8150.JPG', title: 'A Little While', category: people, alt: 'A person sits beside blue water beneath a narrow orange sky', previewSize: [244, 183], description: 'Nothing needed to happen.' },
-  { originalFilename: 'fxn 2026-07-07 081943C07F09427DB1', contactSheetFilename: 'fxn 2026-07-07 081943C07F09427DB1.jpg', title: 'White Flowers', category: noticed, alt: 'White flowers and green leaves against a clear blue sky', previewSize: [183, 224] },
+  { originalFilename: 'DSCN0319', title: 'At the Edge', category: people, frame: reference(DSCN0319Image, 'A small figure stands on a rocky ledge overlooking the sea', 5152, 3864), emphasis: true, description: "I don't know how long I stood there." },
+  { originalFilename: 'RSCN0391', title: 'The Bright Side Of The Moon', category: noticed, frame: reference(RSCN0391Image, 'The lit side of the moon against a black sky', 2272, 1704) },
+  { originalFilename: 'FB_IMG_1764603643293', title: 'Broken Crowns', category: noticed, frame: reference(FB_IMG_1764603643293Image, 'Bare branches and their shadows cross an illuminated stone wall', 1440, 1440) },
+  { originalFilename: 'DSCN0339', title: 'The Last Red', category: people, frame: reference(DSCN0339Image, 'A standing silhouette and a small red sun above the horizon', 5152, 3864) },
+  { originalFilename: 'PicsArt_08-06-03.23.19', title: 'Through the Rock', category: light, frame: reference(PicsArtImage, 'A coastal rock opening frames the sea and a small sun', 3264, 2448), emphasis: true, description: 'There was a little light left.' },
+  { originalFilename: 'FB_IMG_1764603640256', title: 'A Boat', category: noticed, frame: reference(FB_IMG_1764603640256Image, 'A small boat on still water under a pastel sky', 1440, 1440) },
+  { originalFilename: 'DSCN0388', title: 'For a Moment', category: light, frame: reference(DSCN0388Image, 'Bright sunlight breaks through dark clouds above the sea', 3864, 5152) },
+  { originalFilename: 'IMG_7866', title: 'The Wet Sand', category: light, frame: reference(IMG_7866Image, 'Sunset reflected on wet sand beside a diagonal shoreline', 3862, 5150) },
+  { originalFilename: 'IMG_8150', title: 'A Little While', category: people, frame: reference(IMG_8150Image, 'A person sits beside blue water beneath a narrow orange sky', 3423, 2567), description: 'Nothing needed to happen.' },
+  { originalFilename: 'fxn 2026-07-07 081943C07F09427DB1', title: 'White Flowers', category: noticed, frame: reference(fxnImage, 'White flowers and green leaves against a clear blue sky', 3023, 4032) },
 ]
 
 export type ArchivePhoto = Work & Pick<PhotoEntry, 'originalFilename' | 'emphasis'> & { isPreview: boolean }
 
-export const photography: ArchivePhoto[] = photoEntries.map(({ originalFilename, contactSheetFilename, alt, previewSize, original, ...entry }) => ({
+export const photography: ArchivePhoto[] = photoEntries.map(({ originalFilename, ...entry }) => ({
   ...entry,
   id: originalFilename,
   originalFilename,
-  isPreview: !original,
-  frame: original ?? {
-    src: `/media/contact-sheet/${contactSheetFilename}`,
-    alt,
-    width: previewSize[0],
-    height: previewSize[1],
-  },
+  isPreview: false,
 }))
 
 const homePhotoOrder = ['RSCN0391','FB_IMG_1764603643293','DSCN0319','DSCN0339']
