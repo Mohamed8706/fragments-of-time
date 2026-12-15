@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { aboutFrame, archiveHeading, featuredPhotography, featuredProject, hero, moments, pageTitles, photoGroups, photography, profile, projectPath, projects, type Frame, type Project, type Work } from './content'
-import ImageLoadingScreen from './ImageLoadingScreen'
 
 const shell = 'mx-auto w-full max-w-[1520px] px-5 sm:px-9 lg:px-13'
 const section = 'py-16 sm:py-22'
@@ -361,6 +360,5 @@ export default function Portfolio({ path = '/' }: { path?: string }) {
     <main id="main" tabIndex={-1}>{page}</main>
     <Footer />
     {viewer && <Viewer state={viewer} close={() => setViewer(null)} move={step => setViewer(current => current && { ...current, index: (current.index + step + current.items.length) % current.items.length })} />}
-    <ImageLoadingScreen />
   </>
 }
