@@ -10,6 +10,21 @@ export default function ImageLoadingScreen() {
     const pending = new Set(images.filter(image => !image.complete))
     const listeners: { image: HTMLImageElement; settle: () => void }[] = []
     const previousOverflow = document.body.style.overflow
+    let timeout: number | undefined
+
+    const cleanup = () => {
+      if (timeout !== undefined) window.clearTimeout(timeout)
+      document.body.style.overflow = previousOverflow
+      for (const { image, settle } of listeners) {
+        image.removeEventListener('load', settle)
+        image.removeEventListener('error', settle)
+      }
+    }
+
+    const dismiss = () => {
+      cleanup()
+      setLoading(false)
+    }
 
     if (pending.size === 0) {
       setLoading(false)
@@ -20,28 +35,20 @@ export default function ImageLoadingScreen() {
 
     const finish = (image: HTMLImageElement) => {
       pending.delete(image)
-      if (pending.size === 0) {
-        document.body.style.overflow = previousOverflow
-        setLoading(false)
-      }
+      if (pending.size === 0) dismiss()
     }
+
+    timeout = window.setTimeout(dismiss, 1000)
 
     for (const image of pending) {
       const settle = () => finish(image)
       image.addEventListener('load', settle, { once: true })
       image.addEventListener('error', settle, { once: true })
       listeners.push({ image, settle })
-      image.loading = 'eager'
       if (image.complete) settle()
     }
 
-    return () => {
-      document.body.style.overflow = previousOverflow
-      for (const { image, settle } of listeners) {
-        image.removeEventListener('load', settle)
-        image.removeEventListener('error', settle)
-      }
-    }
+    return cleanup
   }, [])
 
   if (!loading) return null
