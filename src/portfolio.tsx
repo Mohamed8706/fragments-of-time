@@ -55,13 +55,23 @@ function Header({ path }: { path: string }) {
 }
 
 function FrameImage({ frame, className = '', priority = false, full = false }: { frame: Frame; className?: string; priority?: boolean; full?: boolean }) {
+  const image = useRef<HTMLImageElement>(null)
   const [failed, setFailed] = useState(false)
-  useEffect(() => setFailed(false), [frame.src])
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => {
+    setFailed(false)
+    setLoaded(false)
+    if (image.current?.complete && image.current.naturalWidth > 0) setLoaded(true)
+  }, [frame.src])
   if (failed) return <div role="img" aria-label={`${frame.alt} (image unavailable)`} className={`${className} grid place-items-center bg-panel px-3 text-center text-sm text-muted`}><span>Image unavailable</span></div>
   return <img
+    ref={image}
     src={frame.src}
     alt={frame.alt} className={className} loading={priority || full ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}
-    style={{ aspectRatio: `${frame.width}/${frame.height}` }} onError={() => setFailed(true)}
+    decoding="async" data-loading={loaded ? undefined : 'true'}
+    style={{ aspectRatio: `${frame.width}/${frame.height}` }}
+    onLoad={() => setLoaded(true)}
+    onError={() => setFailed(true)}
   />
 }
 
